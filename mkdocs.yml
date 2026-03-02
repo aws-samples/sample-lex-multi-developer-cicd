@@ -1,0 +1,16 @@
+site_name: Lex at Scale Builder Project©
+site_url: https://github.com/aws-samples/sample-lex-multi-developer-cicd
+theme:
+  name: material
+
+plugins:
+  - mkdocstrings
+  - mkdocs-autoapi:
+      autoapi_dir: lambdas/fulfillment_function/src/fulfillment_function
+nav:
+  - index.md
+  - tutorials.md
+  - how-to-guides.md
+  - reference.md
+  - explanation.md
+  - release_process.md

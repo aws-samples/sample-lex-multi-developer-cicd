@@ -1,0 +1,94 @@
+{
+    "description": "Enumeration representing possible types of cars available for rental",
+    "identifier": "434ae7f966",
+    "name": "CarTypeValues",
+    "parentSlotTypeSignature": null,
+    "slotTypeValues": [
+        {
+            "sampleValue": {
+                "value": "economy"
+            },
+            "synonyms": [
+                {
+                    "value": "economy"
+                },
+                {
+                    "value": "cheapest"
+                }
+            ]
+        },
+        {
+            "sampleValue": {
+                "value": "standard"
+            },
+            "synonyms": [
+                {
+                    "value": "standard"
+                },
+                {
+                    "value": "normal"
+                }
+            ]
+        },
+        {
+            "sampleValue": {
+                "value": "midsize"
+            },
+            "synonyms": [
+                {
+                    "value": "midsize"
+                }
+            ]
+        },
+        {
+            "sampleValue": {
+                "value": "full size"
+            },
+            "synonyms": [
+                {
+                    "value": "full size"
+                },
+                {
+                    "value": "large"
+                }
+            ]
+        },
+        {
+            "sampleValue": {
+                "value": "luxury"
+            },
+            "synonyms": [
+                {
+                    "value": "fancy"
+                },
+                {
+                    "value": "luxury"
+                },
+                {
+                    "value": "expensive"
+                },
+                {
+                    "value": "best"
+                }
+            ]
+        },
+        {
+            "sampleValue": {
+                "value": "minivan"
+            },
+            "synonyms": [
+                {
+                    "value": "minivan"
+                },
+                {
+                    "value": "lots of space"
+                }
+            ]
+        }
+    ],
+    "valueSelectionSetting": {
+        "advancedRecognitionSetting": null,
+        "regexFilter": null,
+        "resolutionStrategy": "TOP_RESOLUTION"
+    }
+}

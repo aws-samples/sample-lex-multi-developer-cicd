@@ -1,0 +1,127 @@
+# pyproject.toml
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --color=yes"
+testpaths = [
+  "lex_emulator",
+  "lambdas/fulfillment_function",
+  "voiceflow_parser",
+  "luis_parser",
+  "tests",
+  "e2e"
+]
+filterwarnings = "ignore::DeprecationWarning"
+
+markers = [
+  "integration", # marks tests as requiring an environment,
+    "asyncio: mark a test as async"
+]
+
+[tool.isort]
+profile = "black"
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["I001", "I002", "F401", "N802"]
+ignore = ["E501", "E722", "E402", "E731", "F811"]
+
+
+[tool.black]
+line-length = 125
+
+[tool.pyright]
+include = [
+  "./lambdas/fulfillment_function",
+  "./lex_emulator",
+]
+exclude = [
+  "cdk.out",
+  "intent_generator",
+  "luis_parser",
+  "aws-lex-v2-bot-analytics",
+  "tests",
+]
+
+
+defineConstant = { DEBUG = true }
+
+
+typeCheckingMode = "strict"
+reportMissingImports = true
+reportMissingTypeStubs = false
+reportUnknownParameterType = true
+reportUnknownArgumentType = false
+reportUnknownMemberType = false
+reportUnusedImport = false
+reportUnusedClass = true
+reportUnusedFunction = true
+reportUnusedVariable = true
+reportConstantRedefinition = true
+reportDeprecated = true
+reportUnnecessaryContains = true
+reportUnnecessaryComparison = true
+reportMatchNotExhaustive = true
+reportCallInDefaultInitializer = true
+
+executionEnvironments = [
+  { root = "lambdas/fulfillment_function" },
+  { root = "lex_emulator", "extraPaths" = [
+    "lambdas/fulfillment_function",
+  ] },
+
+]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+
+mypy_path = "$MYPY_CONFIG_FILE_DIR/lambdas/fulfillment_function:$MYPY_CONFIG_FILE_DIR/lex_emulator"
+namespace_packages = true
+explicit_package_bases = true
+exclude = [
+  "cdk.out",
+  "intent_generator",
+  "luis_parser",
+  "aws-lex-v2-bot-analytics",
+  "tests",
+]
+
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_any_generics = true
+check_untyped_defs = true
+no_implicit_reexport = false
+
+# for strict mypy: (this is the tricky one :-))
+disallow_untyped_defs = false
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+warn_untyped_fields = true
+
+executionEnvironments = [
+  { root = "lambdas/fulfillment_function" },
+  { root = "lex_emulator" },
+]
+[tool.poetry]
+name = "sample-lex-multi-developer-cicd"
+version = "0.0.8"
+description = ""
+authors = ["AWS Professional Services"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.13"
+fulfillment_function = {path = "lambdas/fulfillment_function", develop = true}
+pytest = "^8.3.4"
+boto3 = "^1.36.15"
+fuzzywuzzy = "^0.18.0"
+click = "^8.1.8"
+
+types-boto3 = {extras = ["lexv2-runtime"], version = "^1.36.16"}
+colorlog = "^6.9.0"
+python-levenshtein = "^0.26.1"

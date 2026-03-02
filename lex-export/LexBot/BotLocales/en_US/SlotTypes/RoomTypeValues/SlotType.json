@@ -1,0 +1,31 @@
+{
+    "description": "Enumeration representing possible types of a hotel room",
+    "identifier": "5ef53082af",
+    "name": "RoomTypeValues",
+    "parentSlotTypeSignature": null,
+    "slotTypeValues": [
+        {
+            "sampleValue": {
+                "value": "queen"
+            },
+            "synonyms": null
+        },
+        {
+            "sampleValue": {
+                "value": "king"
+            },
+            "synonyms": null
+        },
+        {
+            "sampleValue": {
+                "value": "deluxe"
+            },
+            "synonyms": null
+        }
+    ],
+    "valueSelectionSetting": {
+        "advancedRecognitionSetting": null,
+        "regexFilter": null,
+        "resolutionStrategy": "ORIGINAL_VALUE"
+    }
+}

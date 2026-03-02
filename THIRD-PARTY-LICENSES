@@ -1,0 +1,199 @@
+# Third-Party Licenses
+
+This document contains the licenses and notices for third-party software included with or used by this sample code.
+
+---
+
+## Overview
+
+This sample code uses various third-party open source libraries and dependencies. All dependencies are used in accordance with their respective licenses. The primary categories of third-party inclusions are:
+
+1. **Python Dependencies** - Open source Python packages
+2. **Node.js/CDK Dependencies** - AWS CDK and TypeScript tooling
+3. **Documentation Images** - Screenshots from GitLab UI
+
+---
+
+## Python Dependencies
+
+### Runtime Dependencies (Lambda)
+
+The following Python packages are used in the Lambda functions:
+
+- **aws-lambda-powertools** (v3.5.0) - MIT-0 License
+  - Copyright: Amazon.com, Inc. or its affiliates
+  - https://github.com/aws-powertools/powertools-lambda-python
+
+- **pydantic** (v2.10.6) - MIT License
+  - Copyright: Samuel Colvin and other contributors
+  - https://github.com/pydantic/pydantic
+
+- **pydantic-core** (v2.28.0) - MIT License
+  - Copyright: Samuel Colvin and other contributors
+  - https://github.com/pydantic/pydantic-core
+
+- **pydantic-settings** (v2.7.1) - MIT License
+  - Copyright: Samuel Colvin and other contributors
+  - https://github.com/pydantic/pydantic-settings
+
+- **loguru** (v0.7.3) - MIT License
+  - Copyright: Delgan
+  - https://github.com/Delgan/loguru
+
+- **cryptography** (v44.0.0) - Apache License 2.0 / BSD License
+  - Copyright: The Python Cryptographic Authority and individual contributors
+  - https://github.com/pyca/cryptography
+
+- **requests** (v2.32.3) - Apache License 2.0
+  - Copyright: Kenneth Reitz and other contributors
+  - https://github.com/psf/requests
+
+- **boto3** (v1.36.15) - Apache License 2.0
+  - Copyright: Amazon.com, Inc. or its affiliates
+  - https://github.com/boto/boto3
+
+- **lex-helper** (v0.0.8) - MIT-0 License
+  - Copyright: Amazon.com, Inc. or its affiliates
+  - https://github.com/aws/lex-helper
+  - Note: Included as pre-packaged tar.gz for Lambda deployment
+
+### Development Dependencies
+
+The following Python packages are used for development and testing only:
+
+- **pytest** (v8.3.4) - MIT License
+  - https://github.com/pytest-dev/pytest
+
+- **ruff** (v0.1.1) - MIT License
+  - https://github.com/astral-sh/ruff
+
+- **mypy** (v1.5.0) - MIT License
+  - https://github.com/python/mypy
+
+- **click** (v8.1.8) - BSD-3-Clause License
+  - https://github.com/pallets/click
+
+- **fuzzywuzzy** (v0.18.0) - GPL-2.0 License
+  - https://github.com/seatgeek/fuzzywuzzy
+  - Note: Used only in development/testing, not distributed with Lambda
+
+- **python-Levenshtein** (v0.26.1) - GPL-2.0 License
+  - https://github.com/rapidfuzz/python-Levenshtein
+  - Note: Used only in development/testing, not distributed with Lambda
+
+- **pre-commit** (v3.2.1) - MIT License
+  - https://github.com/pre-commit/pre-commit
+
+- **mkdocs-material** (v9.6.2) - MIT License
+  - https://github.com/squidfunk/mkdocs-material
+
+- **pandas** (v2.2.0) - BSD-3-Clause License
+  - https://github.com/pandas-dev/pandas
+
+- **pyarrow** (v15.0.0) - Apache License 2.0
+  - https://github.com/apache/arrow
+
+---
+
+## Node.js / CDK Dependencies
+
+The following Node.js packages are used for AWS CDK infrastructure deployment:
+
+- **aws-cdk** (v2.167.2) - Apache License 2.0
+  - Copyright: Amazon.com, Inc. or its affiliates
+  - https://github.com/aws/aws-cdk
+
+- **aws-cdk-lib** (v2.167.2) - Apache License 2.0
+  - Copyright: Amazon.com, Inc. or its affiliates
+  - https://github.com/aws/aws-cdk
+
+- **constructs** (v10.0.0) - Apache License 2.0
+  - Copyright: Amazon.com, Inc. or its affiliates
+  - https://github.com/aws/constructs
+
+- **typescript** (v5.4.3) - Apache License 2.0
+  - Copyright: Microsoft Corporation
+  - https://github.com/microsoft/TypeScript
+
+- **jest** (v29.7.0) - MIT License
+  - Copyright: Meta Platforms, Inc.
+  - https://github.com/jestjs/jest
+
+- **cdk-nag** (v2.34.2) - Apache License 2.0
+  - Copyright: Amazon.com, Inc. or its affiliates
+  - https://github.com/cdklabs/cdk-nag
+
+---
+
+## Documentation Assets
+
+### Screenshots
+
+The following screenshot images are included for documentation purposes:
+
+- `images/DeploySIProd.png` - Screenshot of GitLab UI
+- `images/FindTag.png` - Screenshot of GitLab UI
+- `images/newRelease.png` - Screenshot of GitLab UI
+- `images/newVersion.png` - Screenshot of GitLab UI
+- `docs/feature.png` - Screenshot of GitLab UI
+- `docs/prod.png` - Screenshot of GitLab UI
+- `docs/release.png` - Screenshot of GitLab UI
+
+These screenshots are used under fair use for educational and documentation purposes to demonstrate the CI/CD workflow with GitLab.
+
+### Logo/Mascot Image
+
+- `robot.png` / `docs/robot.png` - Robot mascot image
+  - This image is used as a visual identifier for the project
+  - If this is a third-party image, appropriate licensing should be verified
+
+---
+
+## License Compatibility
+
+All third-party dependencies used in this sample code are compatible with the MIT-0 license under which this sample is distributed:
+
+- **MIT License** - Fully compatible, permissive
+- **MIT-0 License** - Fully compatible, even more permissive (no attribution required)
+- **Apache License 2.0** - Fully compatible, permissive
+- **BSD-3-Clause License** - Fully compatible, permissive
+- **GPL-2.0 License** - Used only in development tools, not distributed with the sample
+
+---
+
+## Notes
+
+1. **Development-Only Dependencies**: Some dependencies (like fuzzywuzzy with GPL-2.0) are used only during development and testing. They are not included in the distributed Lambda functions or sample code.
+
+2. **AWS Services**: This sample code uses various AWS services (Amazon Lex, AWS Lambda, Amazon S3, etc.) which are subject to the AWS Customer Agreement and AWS Service Terms.
+
+3. **Transitive Dependencies**: The packages listed above may have their own dependencies. Users should review the complete dependency tree if needed for compliance purposes.
+
+4. **Version Updates**: Dependency versions may be updated over time. Always check the current versions in `requirements.txt`, `package.json`, and `pyproject.toml` files.
+
+---
+
+## How to Review Dependencies
+
+To generate a complete list of all dependencies with their licenses:
+
+### Python Dependencies
+```bash
+pip install pip-licenses
+pip-licenses --format=markdown --with-urls
+```
+
+### Node.js Dependencies
+```bash
+npx license-checker --summary
+```
+
+---
+
+## Contact
+
+For questions about third-party licenses or to report licensing issues, please open an issue in the repository.
+
+---
+
+**Last Updated**: January 7, 2026

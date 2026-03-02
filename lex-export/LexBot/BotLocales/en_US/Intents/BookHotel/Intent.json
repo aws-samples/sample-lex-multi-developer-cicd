@@ -1,0 +1,276 @@
+{
+    "bedrockAgentIntentConfiguration": null,
+    "description": "Intent to book a hotel on StayBooker",
+    "dialogCodeHook": {
+        "enabled": true
+    },
+    "displayName": null,
+    "fulfillmentCodeHook": null,
+    "identifier": "c48c74e43a",
+    "initialResponseSetting": {
+        "codeHook": {
+            "enableCodeHookInvocation": true,
+            "invocationLabel": null,
+            "isActive": true,
+            "postCodeHookSpecification": {
+                "failureConditional": null,
+                "failureNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": null,
+                        "suppressNextMessage": null,
+                        "type": "EndConversation"
+                    },
+                    "intent": {
+                        "name": null,
+                        "slots": null
+                    },
+                    "sessionAttributes": null
+                },
+                "failureResponse": null,
+                "successConditional": null,
+                "successNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": "Location",
+                        "suppressNextMessage": null,
+                        "type": "ElicitSlot"
+                    },
+                    "intent": {
+                        "name": null,
+                        "slots": null
+                    },
+                    "sessionAttributes": null
+                },
+                "successResponse": null,
+                "timeoutConditional": null,
+                "timeoutNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": null,
+                        "suppressNextMessage": null,
+                        "type": "EndConversation"
+                    },
+                    "intent": {
+                        "name": null,
+                        "slots": null
+                    },
+                    "sessionAttributes": null
+                },
+                "timeoutResponse": null
+            }
+        },
+        "conditional": null,
+        "initialResponse": null,
+        "nextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "InvokeDialogCodeHook"
+            },
+            "intent": {
+                "name": null,
+                "slots": null
+            },
+            "sessionAttributes": null
+        }
+    },
+    "inputContexts": null,
+    "intentClosingSetting": null,
+    "intentConfirmationSetting": {
+        "confirmationNextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "EndConversation"
+            },
+            "intent": {
+                "name": null,
+                "slots": null
+            },
+            "sessionAttributes": null
+        },
+        "declinationNextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "EndConversation"
+            },
+            "intent": {
+                "name": null,
+                "slots": null
+            },
+            "sessionAttributes": null
+        },
+        "declinationResponse": {
+            "allowInterrupt": true,
+            "messageGroupsList": [
+                {
+                    "message": {
+                        "customPayload": null,
+                        "imageResponseCard": null,
+                        "plainTextMessage": {
+                            "value": "Okay, I have cancelled your reservation in progress."
+                        },
+                        "ssmlMessage": null
+                    },
+                    "variations": null
+                }
+            ]
+        },
+        "elicitationCodeHook": {
+            "enableCodeHookInvocation": true,
+            "invocationLabel": null
+        },
+        "failureNextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "StartIntent"
+            },
+            "intent": {
+                "name": "FallbackIntent",
+                "slots": null
+            },
+            "sessionAttributes": null
+        },
+        "isActive": true,
+        "promptSpecification": {
+            "allowInterrupt": true,
+            "maxRetries": 2,
+            "messageGroupsList": [
+                {
+                    "message": {
+                        "customPayload": null,
+                        "imageResponseCard": null,
+                        "plainTextMessage": {
+                            "value": "Okay, I have you down for a {Nights} night stay in {Location} starting {CheckInDate}.  Shall I book the reservation?"
+                        },
+                        "ssmlMessage": null
+                    },
+                    "variations": null
+                }
+            ],
+            "messageSelectionStrategy": "Random",
+            "promptAttemptsSpecification": {
+                "Initial": {
+                    "allowInterrupt": true,
+                    "allowedInputTypes": {
+                        "allowAudioInput": true,
+                        "allowDTMFInput": true
+                    },
+                    "audioAndDTMFInputSpecification": {
+                        "audioSpecification": {
+                            "endTimeoutMs": 640,
+                            "maxLengthMs": 15000
+                        },
+                        "dtmfSpecification": {
+                            "deletionCharacter": "*",
+                            "endCharacter": "#",
+                            "endTimeoutMs": 5000,
+                            "maxLength": 513
+                        },
+                        "startTimeoutMs": 4000
+                    },
+                    "textInputSpecification": {
+                        "startTimeoutMs": 30000
+                    }
+                },
+                "Retry1": {
+                    "allowInterrupt": true,
+                    "allowedInputTypes": {
+                        "allowAudioInput": true,
+                        "allowDTMFInput": true
+                    },
+                    "audioAndDTMFInputSpecification": {
+                        "audioSpecification": {
+                            "endTimeoutMs": 640,
+                            "maxLengthMs": 15000
+                        },
+                        "dtmfSpecification": {
+                            "deletionCharacter": "*",
+                            "endCharacter": "#",
+                            "endTimeoutMs": 5000,
+                            "maxLength": 513
+                        },
+                        "startTimeoutMs": 4000
+                    },
+                    "textInputSpecification": {
+                        "startTimeoutMs": 30000
+                    }
+                },
+                "Retry2": {
+                    "allowInterrupt": true,
+                    "allowedInputTypes": {
+                        "allowAudioInput": true,
+                        "allowDTMFInput": true
+                    },
+                    "audioAndDTMFInputSpecification": {
+                        "audioSpecification": {
+                            "endTimeoutMs": 640,
+                            "maxLengthMs": 15000
+                        },
+                        "dtmfSpecification": {
+                            "deletionCharacter": "*",
+                            "endCharacter": "#",
+                            "endTimeoutMs": 5000,
+                            "maxLength": 513
+                        },
+                        "startTimeoutMs": 4000
+                    },
+                    "textInputSpecification": {
+                        "startTimeoutMs": 30000
+                    }
+                }
+            }
+        }
+    },
+    "kendraConfiguration": null,
+    "name": "BookHotel",
+    "outputContexts": null,
+    "parentIntentSignature": null,
+    "qInConnectIntentConfiguration": null,
+    "qnAIntentConfiguration": null,
+    "sampleUtterances": [
+        {
+            "utterance": "Book a hotel"
+        },
+        {
+            "utterance": "I want a make hotel reservations"
+        },
+        {
+            "utterance": "Book a {Nights} night stay in {Location}"
+        },
+        {
+            "utterance": "need to find a hotel"
+        },
+        {
+            "utterance": "please advise on a hotel"
+        },
+        {
+            "utterance": "please help me make a reservation for a {Nights}  stay starting on {CheckInDate}"
+        }
+    ],
+    "slotPriorities": [
+        {
+            "priority": 1,
+            "slotName": "Location"
+        },
+        {
+            "priority": 2,
+            "slotName": "CheckInDate"
+        },
+        {
+            "priority": 3,
+            "slotName": "Nights"
+        },
+        {
+            "priority": 4,
+            "slotName": "RoomType"
+        }
+    ]
+}

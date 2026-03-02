@@ -1,0 +1,265 @@
+{
+    "bedrockAgentIntentConfiguration": null,
+    "description": "Intent to book a car on StayBooker",
+    "dialogCodeHook": {
+        "enabled": true
+    },
+    "displayName": null,
+    "fulfillmentCodeHook": null,
+    "identifier": "c3b61dff47",
+    "initialResponseSetting": {
+        "codeHook": {
+            "enableCodeHookInvocation": true,
+            "invocationLabel": null,
+            "isActive": true,
+            "postCodeHookSpecification": {
+                "failureConditional": null,
+                "failureNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": null,
+                        "suppressNextMessage": null,
+                        "type": "EndConversation"
+                    },
+                    "intent": null,
+                    "sessionAttributes": null
+                },
+                "failureResponse": null,
+                "successConditional": null,
+                "successNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": "PickUpCity",
+                        "suppressNextMessage": null,
+                        "type": "ElicitSlot"
+                    },
+                    "intent": null,
+                    "sessionAttributes": null
+                },
+                "successResponse": null,
+                "timeoutConditional": null,
+                "timeoutNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": null,
+                        "suppressNextMessage": null,
+                        "type": "EndConversation"
+                    },
+                    "intent": null,
+                    "sessionAttributes": null
+                },
+                "timeoutResponse": null
+            }
+        },
+        "conditional": null,
+        "initialResponse": null,
+        "nextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "InvokeDialogCodeHook"
+            },
+            "intent": null,
+            "sessionAttributes": null
+        }
+    },
+    "inputContexts": null,
+    "intentClosingSetting": null,
+    "intentConfirmationSetting": {
+        "confirmationNextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "EndConversation"
+            },
+            "intent": null,
+            "sessionAttributes": null
+        },
+        "declinationNextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "EndConversation"
+            },
+            "intent": null,
+            "sessionAttributes": null
+        },
+        "declinationResponse": {
+            "allowInterrupt": true,
+            "messageGroupsList": [
+                {
+                    "message": {
+                        "customPayload": null,
+                        "imageResponseCard": null,
+                        "plainTextMessage": {
+                            "value": "Okay, I have cancelled your reservation in progress."
+                        },
+                        "ssmlMessage": null
+                    },
+                    "variations": null
+                }
+            ]
+        },
+        "elicitationCodeHook": {
+            "enableCodeHookInvocation": true,
+            "invocationLabel": null
+        },
+        "failureNextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "StartIntent"
+            },
+            "intent": {
+                "name": "FallbackIntent",
+                "slots": null
+            },
+            "sessionAttributes": null
+        },
+        "isActive": true,
+        "promptSpecification": {
+            "allowInterrupt": true,
+            "maxRetries": 2,
+            "messageGroupsList": [
+                {
+                    "message": {
+                        "customPayload": null,
+                        "imageResponseCard": null,
+                        "plainTextMessage": {
+                            "value": "Okay, I have you down for a {CarType} rental in {PickUpCity} from {PickUpDate} to {ReturnDate}.  Should I book the reservation?"
+                        },
+                        "ssmlMessage": null
+                    },
+                    "variations": null
+                }
+            ],
+            "messageSelectionStrategy": "Random",
+            "promptAttemptsSpecification": {
+                "Initial": {
+                    "allowInterrupt": true,
+                    "allowedInputTypes": {
+                        "allowAudioInput": true,
+                        "allowDTMFInput": true
+                    },
+                    "audioAndDTMFInputSpecification": {
+                        "audioSpecification": {
+                            "endTimeoutMs": 640,
+                            "maxLengthMs": 15000
+                        },
+                        "dtmfSpecification": {
+                            "deletionCharacter": "*",
+                            "endCharacter": "#",
+                            "endTimeoutMs": 5000,
+                            "maxLength": 513
+                        },
+                        "startTimeoutMs": 4000
+                    },
+                    "textInputSpecification": {
+                        "startTimeoutMs": 30000
+                    }
+                },
+                "Retry1": {
+                    "allowInterrupt": true,
+                    "allowedInputTypes": {
+                        "allowAudioInput": true,
+                        "allowDTMFInput": true
+                    },
+                    "audioAndDTMFInputSpecification": {
+                        "audioSpecification": {
+                            "endTimeoutMs": 640,
+                            "maxLengthMs": 15000
+                        },
+                        "dtmfSpecification": {
+                            "deletionCharacter": "*",
+                            "endCharacter": "#",
+                            "endTimeoutMs": 5000,
+                            "maxLength": 513
+                        },
+                        "startTimeoutMs": 4000
+                    },
+                    "textInputSpecification": {
+                        "startTimeoutMs": 30000
+                    }
+                },
+                "Retry2": {
+                    "allowInterrupt": true,
+                    "allowedInputTypes": {
+                        "allowAudioInput": true,
+                        "allowDTMFInput": true
+                    },
+                    "audioAndDTMFInputSpecification": {
+                        "audioSpecification": {
+                            "endTimeoutMs": 640,
+                            "maxLengthMs": 15000
+                        },
+                        "dtmfSpecification": {
+                            "deletionCharacter": "*",
+                            "endCharacter": "#",
+                            "endTimeoutMs": 5000,
+                            "maxLength": 513
+                        },
+                        "startTimeoutMs": 4000
+                    },
+                    "textInputSpecification": {
+                        "startTimeoutMs": 30000
+                    }
+                }
+            }
+        }
+    },
+    "kendraConfiguration": null,
+    "name": "BookCar",
+    "outputContexts": null,
+    "parentIntentSignature": null,
+    "qInConnectIntentConfiguration": null,
+    "qnAIntentConfiguration": null,
+    "sampleUtterances": [
+        {
+            "utterance": "Book a car"
+        },
+        {
+            "utterance": "Reserve a car"
+        },
+        {
+            "utterance": "Make a car reservation"
+        },
+        {
+            "utterance": "Get a car"
+        },
+        {
+            "utterance": "Purchase a new car"
+        },
+        {
+            "utterance": "car rental service"
+        },
+        {
+            "utterance": "need to rent a car"
+        }
+    ],
+    "slotPriorities": [
+        {
+            "priority": 1,
+            "slotName": "PickUpCity"
+        },
+        {
+            "priority": 2,
+            "slotName": "PickUpDate"
+        },
+        {
+            "priority": 3,
+            "slotName": "ReturnDate"
+        },
+        {
+            "priority": 4,
+            "slotName": "DriverAge"
+        },
+        {
+            "priority": 5,
+            "slotName": "CarType"
+        }
+    ]
+}

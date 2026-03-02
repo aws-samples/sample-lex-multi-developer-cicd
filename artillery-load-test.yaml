@@ -1,0 +1,194 @@
+config:
+  # Replace with your API Gateway endpoint URL
+  # Example: https://YOUR-API-ID.execute-api.REGION.amazonaws.com/STAGE
+  target: https://YOUR-API-ID.execute-api.us-east-1.amazonaws.com/prod
+  phases:
+    - name: Warm up phase
+      duration: 10
+      arrivalRate: 1
+      rampTo: 5
+    - name: Ramp up load
+      duration: 10
+      arrivalRate: 1
+      rampTo: 5
+    - name: Spike phase
+      duration: 20
+      arrivalRate: 1
+      rampTo: 5
+
+  # Load & configure a couple of useful plugins
+  # https://docs.art/reference/extensions
+  plugins:
+    ensure: {}
+    apdex: {}
+    metrics-by-endpoint: {}
+  apdex:
+    threshold: 500
+  ensure:
+    thresholds:
+      - http.response_time.p99: 600
+      - http.response_time.p95: 500
+  processor: "./artillery-processor.js"
+scenarios:
+  - flow:
+      - loop:
+          - post:
+              # afterResponse: printStatus
+              beforeRequest: generateUser
+              url: "/"
+              headers:
+                Content-Type: "application/json"
+                Authorization: "Bearer PUT-THE-TOKEN-HERE"
+              json:
+                "context":
+                  {
+                    "lpEvent":
+                      {
+                        "sequence": 5,
+                        "originatorClientProperties":
+                          {
+                            "type": ".ClientProperties",
+                            "appId": "webAsync",
+                            "ipAddress": "192.0.2.1",
+                            "deviceFamily": "DESKTOP",
+                            "os": "OSX",
+                            "osVersion": "10.15.7",
+                            "integration": "WEB_SDK",
+                            "integrationVersion": "3.0.64",
+                            "browser": "CHROME",
+                            "browserVersion": "113.0.0.0",
+                            "timeZone": "Europe/Kiev",
+                            "features":
+                              [
+                                "PHOTO_SHARING",
+                                "CO_BROWSE",
+                                "QUICK_REPLIES",
+                                "MARKDOWN_HYPERLINKS",
+                                "AUTO_MESSAGES",
+                                "MULTI_DIALOG",
+                                "FILE_SHARING",
+                                "RICH_CONTENT",
+                              ],
+                          },
+                        "originatorId": "1051fea8d0a11cfd1b25240b6993aca8c55016819cf0ac57ea764c524725f882",
+                        "originatorMetadata":
+                          {
+                            "id": "1051fea8d0a11cfd1b25240b6993aca8c55016819cf0ac57ea764c524725f882",
+                            "role": "CONSUMER",
+                            "clientProperties":
+                              {
+                                "type": ".ClientProperties",
+                                "appId": "webAsync",
+                                "ipAddress": "192.0.2.1",
+                                "deviceFamily": "DESKTOP",
+                                "os": "OSX",
+                                "osVersion": "10.15.7",
+                                "integration": "WEB_SDK",
+                                "integrationVersion": "3.0.64",
+                                "browser": "CHROME",
+                                "browserVersion": "113.0.0.0",
+                                "timeZone": "Europe/Kiev",
+                                "features":
+                                  [
+                                    "PHOTO_SHARING",
+                                    "CO_BROWSE",
+                                    "QUICK_REPLIES",
+                                    "MARKDOWN_HYPERLINKS",
+                                    "AUTO_MESSAGES",
+                                    "MULTI_DIALOG",
+                                    "FILE_SHARING",
+                                    "RICH_CONTENT",
+                                  ],
+                              },
+                          },
+                        "serverTimestamp": 1686132643060,
+                        "event":
+                          {
+                            "type": "ContentEvent",
+                            "message": "pets",
+                            "contentType": "text/plain",
+                          },
+                        "conversationId": "b79e976d-2f07-4bce-b181-610bdb133815",
+                        "dialogId": "b79e976d-2f07-4bce-b181-610bdb133815",
+                        "messageAudience": "ALL",
+                        "__isMe": false,
+                        "conversationContext":
+                          {
+                            "skillId": "4143630s538",
+                            "campaignId": 4146688738,
+                            "engagementId": 4146689638,
+                            "type": "MESSAGING",
+                            "integration": "WEB_SDK",
+                            "contextType": "SharkContext",
+                            "visitor":
+                              {
+                                "sharkVisitorId": "E23ttf2jg50oZ3w2jA1NjM1NDcszO8Dcw",
+                                "sharkSessionId": "ss3fssesfsaytdsaedfdssv23gs",
+                                "ipAddress": "192.0.2.1",
+                                "browser": "CHROME",
+                                "os": "OSX",
+                                "osVersion": "10.15.7",
+                                "integration": "WEB_SDK",
+                                "integrationVersion": "3.0.64",
+                                "browserVersion": "113.0.0.0",
+                                "language": "en-US",
+                                "features":
+                                  [
+                                    "PHOTO_SHARING",
+                                    "CO_BROWSE",
+                                    "QUICK_REPLIES",
+                                    "MARKDOWN_HYPERLINKS",
+                                    "AUTO_MESSAGES",
+                                    "MULTI_DIALOG",
+                                    "FILE_SHARING",
+                                    "RICH_CONTENT",
+                                  ],
+                                "deviceFamily": "DESKTOP",
+                                "consumerId": "1051fea8d0a11cfd1b25240b6993aca8c55016819cf0ac57ea764c524725f882",
+                              },
+                            "participants":
+                              [
+                                {
+                                  "pid": "1051fea8d0a11cfd1b25240b6993aca8c55016819cf0ac57ea764c524725f882",
+                                  "id": "null",
+                                  "role": "CONSUMER",
+                                },
+                                {
+                                  "pid": "f0632c68-6af5-55c4-83db-bad3746165ea",
+                                  "id": "null",
+                                  "role": "ASSIGNED_AGENT",
+                                },
+                                {
+                                  "pid": "b186da18-36e1-5158-bb3a-929d0be62d20",
+                                  "id": "null",
+                                  "role": "CONTROLLER",
+                                },
+                              ],
+                          },
+                      },
+                    "lpSdes":
+                      {
+                        "authenticatedSdes":
+                          {
+                            "customerInfo":
+                              {
+                                "type": "ctmrinfo",
+                                "acr": "0",
+                                "iss": "https://idp.liveperson.net",
+                                "customerInfo":
+                                  {
+                                    "customerId": "73de43c0-3dbf-4f72-9e43-c03dbfff723b",
+                                    "imei": "null",
+                                  },
+                              },
+                            "personalInfo":
+                              {
+                                "type": "personal",
+                                "personalInfo":
+                                  { "contacts": [{ "phone": "null" }] },
+                              },
+                          },
+                        "unauthenticatedSdes": {},
+                      },
+                  }
+        count: 10

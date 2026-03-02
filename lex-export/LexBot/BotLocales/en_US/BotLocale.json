@@ -1,0 +1,11 @@
+{
+  "description": null,
+  "identifier": "en_US",
+  "name": "English (US)",
+  "nluConfidenceThreshold": 0.3,
+  "version": null,
+  "voiceSettings": {
+    "engine": "neural",
+    "voiceId": "Matthew"
+  }
+}

@@ -1,0 +1,78 @@
+{
+    "bedrockAgentIntentConfiguration": null,
+    "description": "Default intent when no other intent matches",
+    "dialogCodeHook": {
+        "enabled": true
+    },
+    "displayName": null,
+    "fulfillmentCodeHook": null,
+    "identifier": "369194385d",
+    "initialResponseSetting": {
+        "codeHook": {
+            "enableCodeHookInvocation": true,
+            "invocationLabel": null,
+            "isActive": true,
+            "postCodeHookSpecification": {
+                "failureConditional": null,
+                "failureNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": null,
+                        "suppressNextMessage": null,
+                        "type": "EndConversation"
+                    },
+                    "intent": null,
+                    "sessionAttributes": null
+                },
+                "failureResponse": null,
+                "successConditional": null,
+                "successNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": null,
+                        "suppressNextMessage": null,
+                        "type": "EndConversation"
+                    },
+                    "intent": null,
+                    "sessionAttributes": null
+                },
+                "successResponse": null,
+                "timeoutConditional": null,
+                "timeoutNextStep": {
+                    "dialogAction": {
+                        "intentsInScope": null,
+                        "slotToElicit": null,
+                        "suppressNextMessage": null,
+                        "type": "EndConversation"
+                    },
+                    "intent": null,
+                    "sessionAttributes": null
+                },
+                "timeoutResponse": null
+            }
+        },
+        "conditional": null,
+        "initialResponse": null,
+        "nextStep": {
+            "dialogAction": {
+                "intentsInScope": null,
+                "slotToElicit": null,
+                "suppressNextMessage": null,
+                "type": "InvokeDialogCodeHook"
+            },
+            "intent": null,
+            "sessionAttributes": null
+        }
+    },
+    "inputContexts": null,
+    "intentClosingSetting": null,
+    "intentConfirmationSetting": null,
+    "kendraConfiguration": null,
+    "name": "FallbackIntent",
+    "outputContexts": null,
+    "parentIntentSignature": "AMAZON.FallbackIntent",
+    "qInConnectIntentConfiguration": null,
+    "qnAIntentConfiguration": null,
+    "sampleUtterances": null,
+    "slotPriorities": []
+}

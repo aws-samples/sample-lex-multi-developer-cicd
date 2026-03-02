@@ -1,0 +1,179 @@
+default:
+  tags:
+  - arch:amd64
+  - size:medium
+  cache:
+    paths:
+      - .cache/pip
+      - venv/
+
+image: public.ecr.aws/jsii/superchain:1-bookworm-slim-nightly
+
+services:
+  - docker:dind
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+variables:
+  # Docker configuration for CDK Lambda bundling
+  DOCKER_HOST: tcp://docker:2376
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_TLS_VERIFY: 1
+  DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+  # AWS configuration
+  AWS_REGION: us-east-1
+  AWS_DEFAULT_REGION: us-east-1
+  # Replace with your AWS account ID and IAM role ARN for GitLab CI/CD authentication
+  AWS_CREDS_TARGET_ROLE: arn:aws:iam::<YOUR_AWS_ACCOUNT_ID>:role/GitlabAWSVendorCredential
+  ENVIRONMENT_NAME: "CICD-$CI_PIPELINE_ID"
+  CLICOLOR_FORCE: "true"
+  FORCE_COLOR: 1
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip" # Change pip's cache directory to be inside the project directory.
+  # Replace with your AWS account ID
+  CDK_DEFAULT_ACCOUNT: <YOUR_AWS_ACCOUNT_ID>
+  CDK_DEFAULT_REGION: us-east-1
+stages:
+  - Refresh Business Branch
+  - Automated Testing
+  - E2E Cleanup
+  - Code Quality
+  - Amber Mandate # Only on main branch
+  - Deploy Dev
+  # Main branch to staging environment
+  - Deploy Staging
+  - Create Release
+  - Place Bot Export folder on S3
+  # Main branch to production environment
+  - Deploy Prod
+
+
+.install_dependencies:
+  before_script:
+    - alias python=python3
+    - PIPX_BIN_DIR=/usr/local/bin && pipx install virtualenv && export PATH=$PATH:/home/superchain/.local/bin
+    - virtualenv venv
+    - source venv/bin/activate
+    - pip install -r requirements.txt
+    - npm install
+
+# Lint
+Lint Code (Ruff):
+  extends: .install_dependencies
+  stage: Automated Testing
+  script:
+    - python -m ruff check .
+
+
+# Deploy ephemeral environment if feature branch
+# FEATURE BRANCH ONLY
+E2E & Unit Tests:
+  extends: .install_dependencies
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  stage: Automated Testing
+  script:
+    - npx cdk deploy -c environment=$ENVIRONMENT_NAME --require-approval never --outputs-file ./cdk-outputs.json
+    - python -m pytest --cov=. --cov-report xml:coverage.xml --junitxml=report.xml --color=yes --cov-fail-under=40
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  variables:
+    MINIMAL_DEPLOY: "True"
+    USE_MOCK_API: "True"
+  artifacts:
+    untracked: false
+    when: always
+    paths:
+      - coverage.xml
+      - report.xml
+    reports:
+      junit: report.xml
+
+E2E Cleanup:
+  extends: .install_dependencies
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  stage: E2E Cleanup
+  variables:
+    MINIMAL_DEPLOY: "True"
+  script:
+    - npx cdk destroy -c environment=$ENVIRONMENT_NAME --force --require-approval never
+  when: always
+  allow_failure: true
+  needs: [E2E & Unit Tests]
+
+
+# Deploy to development environment if development branch
+Deploy Dev:
+  resource_group: dev
+  when: manual
+  environment:
+    name: development
+  variables:
+    MINIMAL_DEPLOY: "False"
+    USE_MOCK_API: "False"
+  extends: .install_dependencies
+  stage: Deploy Dev
+  script:
+    - npx cdk deploy -c environment=dev -c cent_auth_enabled=${CENT_AUTHORIZER_FLAG:-False} --require-approval never --outputs-file ./cdk-outputs.json
+  only:
+    - main
+
+
+##########################
+# Deploy to Staging
+##########################
+
+# Deploy to staging environment
+Deploy Staging:
+  resource_group: stage
+  environment:
+    name: stage
+  extends: .install_dependencies
+  variables:
+    MINIMAL_DEPLOY: "False"
+    USE_MOCK_API: "False"
+  when: manual
+  stage: Deploy Staging
+  only:
+    - tags
+    - main
+  allow_failure: false
+  script:
+    - npx cdk deploy -c environment=qa -c cent_auth_enabled=${CENT_AUTHORIZER_FLAG:-False} --require-approval never --outputs-file ./cdk-outputs.json
+
+
+# Create Release
+Create Release:
+  only:
+    - main
+  stage: Create Release
+  script:
+    - npm install @semantic-release/gitlab semantic-release@v21.1.2 semantic-release-gitmoji -g
+    - git config --global --add safe.directory '*'
+    - npx semantic-release -b main --no-ci
+  when: manual
+
+##########################
+# Deploy to Production
+##########################
+
+# Deploy to staging environment
+Deploy Prod:
+  resource_group: prod
+  environment:
+    name: prod
+  extends: .install_dependencies
+  variables:
+    MINIMAL_DEPLOY: "False"
+    USE_MOCK_API: "False"
+  when: manual
+  stage: Deploy Prod
+  only:
+    - tags
+  allow_failure: false
+  script:
+    - npx cdk deploy -c environment=prod -c cent_auth_enabled=${CENT_AUTHORIZER_FLAG:-False} --require-approval never --outputs-file ./cdk-outputs.json
+

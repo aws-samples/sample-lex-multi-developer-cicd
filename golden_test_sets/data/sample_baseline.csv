@@ -1,0 +1,3 @@
+Line #,Conversation #,Source,Input,Input Context tag 1,Input Context tag 2,Request Attribute 1,Request Attribute 2,Session Attribute 1,Session Attribute 2,RunTime hint 1,RunTime hint 2,Expected Output Intent,Expected Output Slot 1,Expected Output Slot 2,Expected Output Slot 3,Expected Output Context tag 1,Expected Output Context tag 2,Error Message,Detected Intent,Detected Intent Score,Result,Percent
+1,1,User,"I would like to book a car?",,,,,,,,,BookCar,,,,,,,BookCar,0.94,Pass,1
+1,2,User,I'd like to book a hotel in San Francisco,,,,,,,,,BookHotel,,,,,,,BookHotel,0.96,Pass,1
